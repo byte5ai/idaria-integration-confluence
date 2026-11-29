@@ -10,7 +10,7 @@ import type { EntityRefBus } from './kernel-types.js';
  * there about X", "the children of page Y", "recently changed pages" — with
  * FLAT rows (`{ space, count, truncated, pages: [{ id, title, url,
  * last_modified, excerpt }] }`), so the deterministic fast path of the core
- * (`@omadia/fast-path`) can plan them and render the rows without a model.
+ * (`@idaria/fast-path`) can plan them and render the rows without a model.
  *
  * Input is structured, never raw CQL: the CQL is built here with escaped
  * literals and stays hard-scoped to the configured space

@@ -1,5 +1,5 @@
 /**
- * @omadia/integration-confluence — public surface.
+ * @idaria/integration-confluence — public surface.
  *
  * This barrel re-exports the concrete classes + types the middleware kernel
  * currently constructs directly. The plugin's `plugin.ts` entry point (wired

@@ -1,4 +1,4 @@
-import type { PluginConnectionVerdict, PluginContext } from '@omadia/plugin-api';
+import type { PluginConnectionVerdict, PluginContext } from '@idaria/plugin-api';
 
 import { ConfluenceClient } from './confluenceClient.js';
 import {
@@ -18,7 +18,7 @@ import type {
 } from './kernel-types.js';
 
 /**
- * @omadia/integration-confluence — plugin entry point.
+ * @idaria/integration-confluence — plugin entry point.
  *
  * `kind: integration`. Exposes two things to the kernel on activate():
  *   - `confluence.client`   ConfluenceClient (REST wrapper, space-scoped,
@@ -56,7 +56,7 @@ import type {
  * Consumers (confluence-playbook sub-agent in the kernel) reach the services
  * via serviceRegistry.get<...>.
  *
- * Connection health (byte5ai/omadia#1453): the module also exports
+ * Connection health (byte5ai/idaria#1453): the module also exports
  * `verifyConnection`, which the kernel runs after each activation; and the
  * client reports call-time auth refusals into `ctx.status` itself.
  */
@@ -79,7 +79,7 @@ const PROBE_TIMEOUT_MS = 4_000;
 const PROBE_MAX_BYTES = 64_000;
 
 /**
- * byte5ai/omadia#1453 — kernel-called connection probe. One authenticated
+ * byte5ai/idaria#1453 — kernel-called connection probe. One authenticated
  * `GET /rest/api/user/current` through the plugin's own client (same
  * transport as every other call).
  *
@@ -181,7 +181,7 @@ export async function activate(
 
   // --- Background entity-sync job ------------------------------------------
   // Second consumer of the S+3.5 JobScheduler platform (after
-  // @omadia/integration-odoo's entity-sync). Replaces the kernel's
+  // @idaria/integration-odoo's entity-sync). Replaces the kernel's
   // prior setTimeout+setInterval pair: the scheduler owns the interval tick +
   // singleton-lock (overlap: 'skip'); the plugin's close() bulk-stops the job
   // via scheduler.stopForPlugin() — dispose here is the explicit handle.

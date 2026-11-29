@@ -4,7 +4,7 @@
  * kernel implementations (EntityRefBus, KnowledgeGraph, LocalSubAgentTool)
  * satisfy these interfaces without the plugin importing from kernel paths.
  *
- * When S+8 extracts `@omadia/knowledge-graph`, the KG-related types
+ * When S+8 extracts `@idaria/knowledge-graph`, the KG-related types
  * here should be replaced by imports from that package (and this plugin's
  * manifest should declare `requires: ["knowledgeGraph@^1"]`). Until then,
  * this file is the single source of cross-boundary shapes for the
@@ -25,7 +25,7 @@ export interface EntityRef {
    * `'read'` for every tool that observes a page; `'write'` for the
    * create/update/comment tools (gated behind `confluence_write_enabled`).
    *
-   * NOTE: the kernel-side `@omadia/plugin-api` `EntityRef.op` is still typed
+   * NOTE: the kernel-side `@idaria/plugin-api` `EntityRef.op` is still typed
    * `'read'` only (see `plugin-api/src/entityRef.ts`). `EntityRefBus.publish`
    * does NOT validate `op` at runtime — it just forwards the object — so
    * publishing `'write'` works today. The OSS-core union widening is a

@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import {
   extractConfluencePageRef,
   extractConfluencePageRefs,
-} from '@omadia/integration-confluence';
+} from '@idaria/integration-confluence';
 
 describe('extractConfluencePageRef (single page)', () => {
   it('extracts id + title from a plain page object', () => {

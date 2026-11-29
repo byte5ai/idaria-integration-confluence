@@ -1,6 +1,6 @@
 import { afterEach, describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
-import type { PluginActionStatus, PluginContext } from '@omadia/plugin-api';
+import type { PluginActionStatus, PluginContext } from '@idaria/plugin-api';
 import {
   activate,
   verifyConnection,
@@ -9,7 +9,7 @@ import {
   ConfluenceClient,
   ConfluenceClientError,
   CONFLUENCE_CLIENT_SERVICE_NAME,
-} from '@omadia/integration-confluence';
+} from '@idaria/integration-confluence';
 
 // --- helpers ---------------------------------------------------------------
 
@@ -64,7 +64,7 @@ function fakeCtx(opts: {
   }) as typeof fetch;
   const registered = new Set<string>();
   const ctx = {
-    agentId: '@omadia/integration-confluence',
+    agentId: '@idaria/integration-confluence',
     log: () => undefined,
     secrets: {
       require: async (key: string) => {

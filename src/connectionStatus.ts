@@ -3,10 +3,10 @@ import type {
   PluginActionStatus,
   PluginConnectionVerdict,
   StatusAccessor,
-} from '@omadia/plugin-api';
+} from '@idaria/plugin-api';
 
 /**
- * byte5ai/omadia#1453 — connection health of the Confluence integration.
+ * byte5ai/idaria#1453 — connection health of the Confluence integration.
  *
  * Two writers feed the same `ctx.status` channel:
  *
@@ -26,7 +26,7 @@ import type {
  * No `title`/`detail` is reported: the plugin cannot see the operator's
  * locale, and the web-ui supplies its own localized copy for each state.
  *
- * Only TYPES are imported from `@omadia/plugin-api`, so this module loads on
+ * Only TYPES are imported from `@idaria/plugin-api`, so this module loads on
  * hosts older than plugin-api 1.35.0 as well.
  */
 
@@ -54,7 +54,7 @@ const AUTH_403_MARKERS = [
 /**
  * Explicit auth refusal for one upstream exchange, or `undefined`.
  *
- * Local copy of core's `classifyHttpAuthFailure` (`@omadia/plugin-api` 1.35.0,
+ * Local copy of core's `classifyHttpAuthFailure` (`@idaria/plugin-api` 1.35.0,
  * `pluginContext.ts`), inlined on purpose: an ESM named import of a runtime
  * export the host lacks fails the whole module at link time, which would stop
  * this plugin from loading on older hosts. Keep the two in step — a 401 is

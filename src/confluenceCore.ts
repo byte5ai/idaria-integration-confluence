@@ -23,7 +23,7 @@ export const ALLOWED_EXPAND = new Set<string>([
  *
  * CQL only accepts `ORDER BY` at the very end of the whole query, so a
  * trailing `ORDER BY …` is split off and re-appended AFTER the scoped
- * expression (byte5ai/omadia#1504) — `space = "X" AND (a ORDER BY b)` is a
+ * expression (byte5ai/idaria#1504) — `space = "X" AND (a ORDER BY b)` is a
  * Confluence 400, `space = "X" AND (a) ORDER BY b` is not.
  *
  * Throws `CqlScopeError` when the expression's parentheses do not balance:
@@ -129,7 +129,7 @@ export async function search(
 
 /**
  * Thrown when a read by page id targets a page outside the configured space
- * (byte5ai/omadia#1597). Search, title lookup and every write are scoped
+ * (byte5ai/idaria#1597). Search, title lookup and every write are scoped
  * already; id reads went to `GET /rest/api/content/{id}` unchecked, so any page
  * the stored Atlassian account could see was readable — the whole wiki, not
  * the one space the agent is limited to.
@@ -194,7 +194,7 @@ export async function getChildren(
   deps: Deps,
 ): Promise<unknown> {
   // A page's children live in the page's own space, so checking the parent
-  // scopes the listing (byte5ai/omadia#1597).
+  // scopes the listing (byte5ai/idaria#1597).
   assertReadInScope(
     await deps.client.getPage(id, 'space'),
     id,

@@ -14,11 +14,11 @@
  *
  * ## Why it does NOT bundle, unlike the Telegram connector's build-zip
  *
- * `omadia-channel-telegram` esbuild-bundles `src/plugin.ts` into a single
- * `dist/plugin.js`, because it pulls in dependencies the Omadia host does not
+ * `idaria-channel-telegram` esbuild-bundles `src/plugin.ts` into a single
+ * `dist/plugin.js`, because it pulls in dependencies the idaria host does not
  * ship. This connector deliberately keeps plain `tsc` output and ships `dist/`
  * as-is: its REST calls go through the host's own `fetch`, and every
- * previously published `@omadia/integration-confluence` release shipped this
+ * previously published `@idaria/integration-confluence` release shipped this
  * way. Bundling would change dependency resolution for a connector that has
  * been installed in production for months, which is not something a packaging
  * script should decide.

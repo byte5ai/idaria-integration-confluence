@@ -5,10 +5,10 @@ import {
   ConfluenceClientError,
   CqlScopeError,
   wrapWithSpaceScope,
-} from '@omadia/integration-confluence';
+} from '@idaria/integration-confluence';
 import { readBoolean, readPositiveInt } from '../src/configValues.js';
 
-// byte5ai/omadia#1504 — a trailing ORDER BY must end up AFTER the scope group.
+// byte5ai/idaria#1504 — a trailing ORDER BY must end up AFTER the scope group.
 describe('wrapWithSpaceScope', () => {
   it('scopes plain CQL inside parentheses', () => {
     assert.equal(
@@ -143,7 +143,7 @@ describe('ConfluenceClient upstream errors', () => {
   });
 });
 
-// byte5ai/omadia#1478 — typed values (new installs) and legacy strings
+// byte5ai/idaria#1478 — typed values (new installs) and legacy strings
 // (installs configured before 0.3.4) must both read correctly.
 describe('setup value readers', () => {
   const noWarn = (msg: string): void => {

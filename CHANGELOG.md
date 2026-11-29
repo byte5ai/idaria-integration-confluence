@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0
+
+<!-- rebrand-keep:start -->
+### Product rename omadia -> idaria
+
+- The plugin id is now `@idaria/integration-confluence` (was `@omadia/integration-confluence`). Hard cut, no alias for the old id. `service_types` (`confluence.client`) and the peer dependency (`@idaria/plugin-api`) follow.
+- Authors/homepage/repository point at idaria (`byte5ai/idaria-integration-confluence`).
+<!-- rebrand-keep:end -->
+- Unchanged: tools, services, permissions, behaviour. The plugin persists nothing under its own name (no SQL, no memory scope).
+
 ## 0.7.0
 
 - Entity sync writes again (#10). `/rest/api/search` wraps each page in `results[].content`; the sync read `raw.id` / `raw.title` and skipped every result, so `ingestEntities` was never called (live: `read=20 ingested=0 skip=20`). It now maps `content` (falling back to the result's own `title` without highlight markers, `lastModified` and `url`), and skips non-page content.
@@ -8,7 +18,7 @@
 
 ## 0.6.1
 
-- Manifest: `permissions.graph.entity_systems: ["confluence"]` (ADR 0167, byte5ai/omadia#2242). The kernel holds this plugin's `knowledgeGraph@1` entity and fact writes to its declared systems; the entity sync writes only `confluence` entities. Without the declaration the kernel logs a `[security-audit]` warning now and refuses the writes once the ADR 0167 transition ends (byte5ai/omadia#2244). Kernels before ADR 0167 strip `confluence` from the list, so the plugin still runs there unchanged.
+- Manifest: `permissions.graph.entity_systems: ["confluence"]` (ADR 0167, byte5ai/idaria#2242). The kernel holds this plugin's `knowledgeGraph@1` entity and fact writes to its declared systems; the entity sync writes only `confluence` entities. Without the declaration the kernel logs a `[security-audit]` warning now and refuses the writes once the ADR 0167 transition ends (byte5ai/idaria#2244). Kernels before ADR 0167 strip `confluence` from the list, so the plugin still runs there unchanged.
 
 ## 0.6.0
 

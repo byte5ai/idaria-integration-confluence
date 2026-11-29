@@ -1,9 +1,9 @@
 schema_version: "1"
 
 identity:
-  id: "@omadia/integration-confluence"
+  id: "@idaria/integration-confluence"
   name: "Confluence Connector"
-  version: "0.7.0"
+  version: "0.8.0"
   kind: "integration"
   domain: "confluence"
   description: "Atlassian Confluence REST-API-Layer (space-scoped) für den Confluence-Playbook-Sub-Agent + proaktive Page-Entity-Synchronisation in den Knowledge-Graph. Read-only per Default; optionaler Schreibzugriff (Seite anlegen/aktualisieren, Kommentar) via confluence_write_enabled, abgesichert durch zweistufigen Vorschau-/Bestätigungs-Flow. Publiziert kernel-Services 'confluence.client' (ConfluenceClient) + 'confluence.toolkit' (LocalSubAgentTool[]) und registriert die Lese-Tools search_confluence_pages / list_confluence_child_pages direkt beim Haupt-Agenten (Seitenlisten ohne Sprachmodell über den Schnellpfad)."
@@ -23,7 +23,7 @@ compat:
 lifecycle:
   entry: "dist/plugin.js"
 
-# S+8 sub-commit 2b: depends on @omadia/knowledge-graph for the
+# S+8 sub-commit 2b: depends on @idaria/knowledge-graph for the
 # `knowledgeGraph` capability (consumed by ConfluenceEntitySync) and the
 # `entityRefBus` capability (consumed by createConfluenceTools — every
 # tool-handler publishes EntityRef observations). The CapabilityResolver
@@ -160,7 +160,7 @@ permissions:
   graph:
     reads: []
     writes: []
-    # ADR 0167 (byte5ai/omadia#2242): the kernel holds this plugin's
+    # ADR 0167 (byte5ai/idaria#2242): the kernel holds this plugin's
     # knowledgeGraph@1 entity and fact writes to the systems named here.
     entity_systems:
       - "confluence"
@@ -226,7 +226,7 @@ capabilities:
 # zwei Kernel-Bridges (§3 — `entityRefBus`, `knowledgeGraph`) via
 # `ctx.services.get(...)`.
 #
-# Deferred zu S+8: sobald `@omadia/knowledge-graph` extrahiert wird
+# Deferred zu S+8: sobald `@idaria/knowledge-graph` extrahiert wird
 # UND `entityRefBus` aus dem Kernel in die KG-activate() zieht, hier
 # ergänzen:
 #   requires:
@@ -246,5 +246,5 @@ provides: []
 service_types:
   - service: "confluence.client"
     type:
-      from: "@omadia/integration-confluence"
+      from: "@idaria/integration-confluence"
       name: "ConfluenceClient"

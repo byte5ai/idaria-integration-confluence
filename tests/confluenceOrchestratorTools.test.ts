@@ -7,7 +7,7 @@ import {
   createOrchestratorTools,
   LIST_CHILD_PAGES_TOOL,
   SEARCH_PAGES_TOOL,
-} from '@omadia/integration-confluence';
+} from '@idaria/integration-confluence';
 
 /**
  * Orchestrator read tools: structured input → escaped, space-scoped CQL;
