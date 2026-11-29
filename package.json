@@ -1,6 +1,6 @@
 {
-  "name": "@omadia/integration-confluence",
-  "version": "0.7.0",
+  "name": "@idaria/integration-confluence",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "main": "dist/index.js",
@@ -21,7 +21,7 @@
     "test": "node scripts/test.mjs"
   },
   "peerDependencies": {
-    "@omadia/plugin-api": "*",
+    "@idaria/plugin-api": "*",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -33,10 +33,10 @@
   "engines": {
     "node": ">=20"
   },
-  "homepage": "https://github.com/byte5ai/omadia-integration-confluence",
+  "homepage": "https://github.com/byte5ai/idaria-integration-confluence",
   "repository": {
     "type": "git",
-    "url": "https://github.com/byte5ai/omadia-integration-confluence.git"
+    "url": "https://github.com/byte5ai/idaria-integration-confluence.git"
   },
   "allowScripts": {
     "esbuild@0.24.2": true

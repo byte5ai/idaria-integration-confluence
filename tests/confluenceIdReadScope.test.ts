@@ -6,10 +6,10 @@ import {
   getChildren,
   getPage,
   createConfluenceTools,
-} from '@omadia/integration-confluence';
+} from '@idaria/integration-confluence';
 
 /**
- * byte5ai/omadia#1597 — reads by page id honour `confluence_space_key`.
+ * byte5ai/idaria#1597 — reads by page id honour `confluence_space_key`.
  * Configured space is HOME; page 950273 lives in PLAY.
  */
 

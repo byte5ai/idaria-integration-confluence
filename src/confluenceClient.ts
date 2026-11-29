@@ -1,4 +1,4 @@
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 import {
   authRejectionCause,
@@ -336,7 +336,7 @@ const MAX_ERROR_DETAIL_CHARS = 300;
 /**
  * Atlassian's own error text (`{"message":"Could not parse cql : …"}`), so the
  * sub-agent can see WHY a call failed and fix its input instead of guessing
- * (byte5ai/omadia#1504). Undefined for non-JSON or message-less bodies.
+ * (byte5ai/idaria#1504). Undefined for non-JSON or message-less bodies.
  */
 function upstreamErrorDetail(bodyText: string): string | undefined {
   if (bodyText === TRUNCATED_MARKER) return undefined;

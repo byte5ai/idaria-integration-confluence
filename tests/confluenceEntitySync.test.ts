@@ -5,7 +5,7 @@ import { ConfluenceEntitySync } from '../src/confluenceEntitySync.js';
 import searchPages from './fixtures/confluenceSearchPages.json';
 import type { EntityIngest, KnowledgeGraph } from '../src/kernel-types.js';
 
-// byte5ai/omadia-integration-confluence#10: shape of a Confluence Cloud
+// byte5ai/idaria-integration-confluence#10: shape of a Confluence Cloud
 // `GET /rest/api/search` answer (CQL), two pages with a cursor `_links.next`.
 // esbuild bundles the JSON into the test build.
 const fixture = searchPages as { page1: { _links: { next: string } }; page2: unknown };

@@ -1,4 +1,4 @@
-# `@omadia/integration-confluence` — Integration Surface
+# `@idaria/integration-confluence` — Integration Surface
 
 **Source of truth for Builder-Agents that depend on this plugin.** Read this
 before writing cross-integration code; do NOT trust your training-memory of
@@ -26,8 +26,8 @@ Plugin must declare `de.byte5.integration.confluence` in `manifest.yaml`'s
 `depends_on`. Then in `activate()`:
 
 ```typescript
-import type { ConfluenceClient } from '@omadia/integration-confluence';
-import type { LocalSubAgentTool } from '@omadia/orchestrator';
+import type { ConfluenceClient } from '@idaria/integration-confluence';
+import type { LocalSubAgentTool } from '@idaria/orchestrator';
 
 const confluence = ctx.services.get<ConfluenceClient>('confluence.client');
 if (!confluence) {
@@ -42,7 +42,7 @@ const toolkit = ctx.services.get<LocalSubAgentTool[]>('confluence.toolkit');
 ```
 
 `peerDependencies` in `package.json` must include
-`"@omadia/integration-confluence": "*"`.
+`"@idaria/integration-confluence": "*"`.
 
 ## `ConfluenceClient` API — verbatim
 
@@ -84,7 +84,7 @@ class ConfluenceClient {
   async addComment(input: { pageId: string; bodyStorage: string }): Promise<unknown>;
 
   // Connection probe used by the plugin's `verifyConnection` export
-  // (byte5ai/omadia#1453): raw answer of GET /rest/api/user/current, no
+  // (byte5ai/idaria#1453): raw answer of GET /rest/api/user/current, no
   // retry, redirects refused. Not a data API — do not build on it.
   async probeCurrentUser(signal?: AbortSignal): Promise<{ status: number; contentType: string; bodyText: string }>;
 }

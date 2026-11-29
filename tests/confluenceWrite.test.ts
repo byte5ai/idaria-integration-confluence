@@ -8,8 +8,8 @@ import {
   prepareUpdate,
   prepareComment,
   commitWrite,
-} from '@omadia/integration-confluence';
-import type { WriteDeps } from '@omadia/integration-confluence';
+} from '@idaria/integration-confluence';
+import type { WriteDeps } from '@idaria/integration-confluence';
 
 // --- helpers ---------------------------------------------------------------
 

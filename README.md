@@ -1,10 +1,10 @@
 <div align="center">
 
-# @omadia/integration-confluence
+# @idaria/integration-confluence
 
-### Space-scoped Atlassian Confluence layer for omadia's agents — read-only by default, opt-in guarded writes.
+### Space-scoped Atlassian Confluence layer for idaria's agents — read-only by default, opt-in guarded writes.
 
-A **Confluence** integration for [omadia](https://github.com/byte5ai/omadia).
+A **Confluence** integration for [idaria](https://github.com/byte5ai/idaria).
 Publishes the `confluence.client` and `confluence.toolkit` services; proactively
 syncs page entities into the knowledge graph.
 
@@ -35,7 +35,7 @@ npm run build        # tsc
 npm test             # esbuild-transpile tests/ → node --test
 ```
 
-`@omadia/plugin-api` is a **peer dependency**, provided by the omadia host at
+`@idaria/plugin-api` is a **peer dependency**, provided by the idaria host at
 runtime; the plugin imports only types from it. For local typechecking,
 `tsconfig.json` maps it to a sibling `odoo-bot` checkout — see `paths` in
 `tsconfig.json`; that checkout's `middleware/packages/plugin-api` must be at

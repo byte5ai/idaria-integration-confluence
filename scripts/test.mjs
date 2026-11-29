@@ -7,7 +7,7 @@
  * `.test-build/` first, then `node --test` runs the transpiled output.
  *
  * The plugin is bundled from `src/`, so no `npm run build` is needed first.
- * `@omadia/plugin-api` stays external: the plugin imports only types from it.
+ * `@idaria/plugin-api` stays external: the plugin imports only types from it.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -43,9 +43,9 @@ await build({
   target: 'node20',
   sourcemap: 'inline',
   logLevel: 'error',
-  external: ['@omadia/plugin-api'],
+  external: ['@idaria/plugin-api'],
   alias: {
-    '@omadia/integration-confluence': join(pkgRoot, 'src', 'index.ts'),
+    '@idaria/integration-confluence': join(pkgRoot, 'src', 'index.ts'),
   },
 });
 

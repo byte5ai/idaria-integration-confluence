@@ -1,6 +1,6 @@
 /**
  * Setup-value readers that accept BOTH shapes a stored value can have
- * (byte5ai/omadia#1478):
+ * (byte5ai/idaria#1478):
  *
  * - typed — since 0.3.4 the manifest declares `boolean` / `integer` fields, so
  *   the host stores `true` / `200000`;
