@@ -29,17 +29,21 @@ syncs page entities into the knowledge graph.
 ## Build, typecheck & test
 
 ```bash
-npm install
+npm ci
 npm run typecheck   # tsc --noEmit
 npm run build        # tsc
 npm test             # esbuild-transpile tests/ → node --test
 ```
 
 `@idaria/plugin-api` is a **peer dependency**, provided by the idaria host at
-runtime; the plugin imports only types from it. For local typechecking,
-`tsconfig.json` maps it to a sibling `odoo-bot` checkout — see `paths` in
-`tsconfig.json`; that checkout's `middleware/packages/plugin-api` must be at
-1.35.0 or newer (for the `verifyConnection` types) and built.
+runtime; the plugin imports only types from it. For building and typechecking it
+comes from npm, pinned to an exact version in `devDependencies`; `npm ci` is the
+whole setup, no core checkout is needed. That version equals the lower bound of
+`compat.core` in `manifest.yaml` (ADR 0405 in byte5ai/idaria): `npm run package`
+fails if they differ, so raise both together.
+
+A version built this way installs only on idaria v0.271.1 or later
+(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
 
 ## Manifest
 
