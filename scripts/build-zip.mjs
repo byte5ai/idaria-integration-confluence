@@ -100,14 +100,8 @@ for (const rel of REQUIRED_FILES) {
 
 // --- package.json, without devDependencies ---------------------------------
 // devDependencies are meaningless inside a published artifact — nothing ever
-// installs them from a plugin ZIP — and some of them point at sibling
-// checkouts (`file:../odoo-bot/middleware/...`). Shipping those paths embeds
-// one machine's directory layout in a public artifact, and any host that did
-// run an install against it would fail on a path that exists nowhere but on
-// the machine that cut the release. Every artifact the hub holds today was cut
-// from the monorepo, whose package.json carried no devDependencies at all — so
-// stripping keeps the output matching what has always been published instead
-// of silently changing it on the first release cut from this repo.
+// installs them from a plugin ZIP, and shipping them would only publish
+// build-time wiring along with the artefact.
 const stagedPkg = { ...pkg };
 delete stagedPkg.devDependencies;
 writeFileSync(join(stageDir, 'package.json'), `${JSON.stringify(stagedPkg, null, 2)}\n`);
