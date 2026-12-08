@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Packaging: `npm run package` compiles from a clean `dist/` (build-info files removed, no `composite`), so the ZIP can no longer miss a module or carry files of deleted sources (byte5ai/idaria-plugin-starter#15). No version bump.
+- Packaging: `npm run package` now runs `tsc` itself on an empty `dist/` (no `composite`, no build-info cache) and stops on type errors, so the ZIP can no longer miss a module or carry files of deleted sources (byte5ai/idaria-plugin-starter#15). `npm run build` beforehand is no longer needed. No version bump.
 - Build: `@idaria/plugin-api` comes from npm as the exact devDependency `1.120.0` (ADR 0405 in byte5ai/idaria); no core checkout is needed any more.
 - The manifest's `compat.core` is now `>=1.120.0 <2.0`, equal to that devDependency; the packaging script fails if the two differ.
 - Rollout: the next published version installs only on idaria v0.271.1 or later. idaria.byte5.net runs v0.267, so publish to the Hub only after its next update.
