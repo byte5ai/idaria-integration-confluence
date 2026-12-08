@@ -2,7 +2,7 @@
 /**
  * build-zip.mjs — stage the built connector into an uploadable ZIP.
  *
- *     npm run build && npm run package     # → out/<id>-<version>.zip
+ *     npm run package                      # → out/<id>-<version>.zip
  *
  * ## Why this exists
  *
@@ -33,7 +33,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const pkgRoot = process.cwd();
@@ -83,6 +83,19 @@ const floorVersion = `${floor[1]}.${floor[2]}.${floor[3] ?? '0'}`;
 if (floorVersion !== sdkVersion) {
   throw new Error(`SDK drift: the build uses @idaria/plugin-api ${sdkVersion}, but compat.core promises hosts from ${floorVersion}. Make them equal (ADR 0405 §8): raise both to use a newer API.`);
 }
+
+// --- clean build (idaria-plugin-starter#15) -------------------------------
+// The ZIP must hold exactly what this run compiled. `tsc` never deletes
+// output, and a leftover *.tsbuildinfo makes it skip files it believes are
+// already emitted: the ZIP would miss a module (the plugin then fails to load
+// on the host) or carry files of deleted sources. So every run empties dist/,
+// drops the build-info files and compiles before anything is staged.
+const BUILD_STEPS = ['node_modules/typescript/bin/tsc'];
+rmSync(join(pkgRoot, 'dist'), { recursive: true, force: true });
+for (const file of readdirSync(pkgRoot)) {
+  if (file.endsWith('.tsbuildinfo')) rmSync(join(pkgRoot, file), { force: true });
+}
+for (const step of BUILD_STEPS) runBuildStep(step);
 
 // --- stage -----------------------------------------------------------------
 const safeName = pkg.name.replace(/^@/, '').replace(/\//g, '-');
@@ -190,4 +203,21 @@ function createFlatZip({ zipPath, stageDir }) {
     `could not create ${zipPath} — no working zip tool. Tried: ${attempted.join(', ')}. ` +
       'Install `zip`, install 7-Zip (`7z`), or ensure PowerShell (Compress-Archive) is available.',
   );
+}
+
+/**
+ * Run one build step (a Node script, relative to the package root) with this
+ * Node. A failure stops the script before anything is staged or zipped.
+ */
+function runBuildStep(script) {
+  const path = join(pkgRoot, script);
+  if (!existsSync(path)) {
+    console.error(`✗ no ZIP built: ${script} not found — run \`npm ci\` first.`);
+    process.exit(1);
+  }
+  const res = spawnSync(process.execPath, [path], { cwd: pkgRoot, stdio: 'inherit' });
+  if (res.status !== 0) {
+    console.error(`✗ no ZIP built: ${script} failed — fix the errors above.`);
+    process.exit(1);
+  }
 }
