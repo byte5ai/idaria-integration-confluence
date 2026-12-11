@@ -24,7 +24,7 @@ import type {
  * agent.
  *
  * No `title`/`detail` is reported: the plugin cannot see the administrator's
- * locale, and the web-ui supplies its own localized copy for each state.
+ * locale, and idaria Admin supplies its own localized copy for each state.
  *
  * Only TYPES are imported from `@idaria/plugin-api`, so this module loads on
  * hosts older than plugin-api 1.35.0 as well.

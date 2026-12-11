@@ -43,7 +43,7 @@ whole setup, no kernel checkout is needed. That version equals the lower bound o
 fails if they differ, so raise both together.
 
 A version built this way installs only on idaria v0.271.1 or later
-(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
+(`compat.core` `>=1.120.0`); check the target hosts before publishing to the idaria Hub.
 
 ## Manifest
 
