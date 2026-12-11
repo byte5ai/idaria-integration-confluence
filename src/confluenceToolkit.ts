@@ -38,11 +38,11 @@ interface Deps {
 }
 
 /**
- * Confluence sub-agent toolkit. One tool per endpoint — the sub-agent picks
+ * Confluence helper toolkit. One tool per endpoint — the helper picks
  * by name, no dispatch switch. The five read tools are always present and
  * space-scoped to the configured space.
  *
- * When `writeEnabled` is set (operator opted in via `confluence_write_enabled`)
+ * When `writeEnabled` is set (administrator opted in via `confluence_write_enabled`)
  * four more tools are appended: `confluence_create_page`,
  * `confluence_update_page`, `confluence_add_comment` (each stages a preview +
  * returns a `write_token`) and `confluence_commit_write` (executes a confirmed
@@ -301,7 +301,7 @@ function commitWriteTool(deps: WriteDeps): LocalSubAgentTool {
 /**
  * Common input-validation + error-formatting shell shared by every tool in
  * this toolkit. Centralising it keeps each tool handler tiny and makes the
- * error strings consistent for the sub-agent's tool-loop.
+ * error strings consistent for the helper's tool-loop.
  */
 function withCommonHandling<S extends z.ZodTypeAny>(
   schema: S,

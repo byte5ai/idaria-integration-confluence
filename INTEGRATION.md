@@ -12,13 +12,13 @@ Confluence REST and is space-scoped at the integration level.
 | `confluence.client`    | `ConfluenceClient`                       | Thin REST wrapper, space-scoped (read + gated write)     |
 | `confluence.toolkit`   | `LocalSubAgentTool[]`                    | 5 read tools, +4 write tools when `confluence_write_enabled` |
 
-Plus two **orchestrator** read tools via `ctx.tools.register` (setting
+Plus two read tools for the **agent itself** via `ctx.tools.register` (setting
 `confluence_orchestrator_tools_enabled`, default on): `search_confluence_pages`
 (`text` / `title` / `modified_within_days` / `order` / `limit`) and
 `list_confluence_child_pages` (`parent_title`, `limit`). Structured input, the
 CQL is built with escaped literals and space-scoped; output is flat JSON
 `{ space, count, truncated, pages: [{ id, title, url, last_modified, excerpt }] }`
-so the core's fast path (Jev / `decisionModel@1`) can list pages without a model.
+so the kernel's fast lane (Jev / `decisionModel@1`) can list pages without a model.
 
 ## Consumption Pattern
 
@@ -164,10 +164,10 @@ const children = await confluence.getChildren('1234567', 50) as {
 - ❌ **Cross-space queries** — `spaceKey` is integration-pinned at install time.
   CQL with `space != "${spaceKey}"` will return data from THIS space only;
   the upstream filter ignores the conflict.
-- ❌ **Don't construct `ConfluenceClient` yourself** — credentials are vault-
+- ❌ **Don't construct `ConfluenceClient` yourself** — secrets are vault-
   scoped and flow through the integration's `setup_fields`. Always consume
   via `ctx.services.get<ConfluenceClient>('confluence.client')`.
-- ❌ **Don't parse storage-format HTML on the LLM-side** — that's a token
+- ❌ **Don't parse storage-format HTML on the model side** — that's a token
   black-hole. Use the prebuilt toolkit (`confluence.toolkit`) which the
   integration optimizes for projection + chunking.
 
@@ -178,7 +178,7 @@ prebuilt toolkit over `ConfluenceClient` directly:
 
 ```typescript
 const toolkit = ctx.services.get<LocalSubAgentTool[]>('confluence.toolkit');
-// Hand to your sub-agent / domain-tool wiring as-is.
+// Hand to your helper / domain-tool wiring as-is.
 ```
 
 Tools included (consume `LocalSubAgentTool[]`):
@@ -202,7 +202,7 @@ Reach for `ConfluenceClient` directly only when those patterns aren't enough.
 
 ## Reference implementations
 
-- `confluence-playbook` sub-agent in `middleware/src/plugins/...` — uses
+- `confluence-playbook` helper in `middleware/src/plugins/...` — uses
   `confluence.toolkit` exclusively.
 - `harness-verifier` — uses `ctx.services.get('knowledgeGraph')` to
   consume Confluence-derived entity refs.

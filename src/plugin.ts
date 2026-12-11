@@ -53,7 +53,7 @@ import type {
  *                       job ingests `confluence.page` entities via
  *                       `graph.ingestEntities(...)`.
  *
- * Consumers (confluence-playbook sub-agent in the kernel) reach the services
+ * Consumers (confluence-playbook helper in the kernel) reach the services
  * via serviceRegistry.get<...>.
  *
  * Connection health (byte5ai/idaria#1453): the module also exports
@@ -75,7 +75,7 @@ export interface ConfluencePluginHandle {
  *  does not outlive the kernel's wait. */
 const PROBE_TIMEOUT_MS = 4_000;
 /** `user/current` is a few hundred bytes; cap generously, independent of the
- *  operator's `confluence_proxy_max_bytes`. */
+ *  administrator's `confluence_proxy_max_bytes`. */
 const PROBE_MAX_BYTES = 64_000;
 
 /**
@@ -83,7 +83,7 @@ const PROBE_MAX_BYTES = 64_000;
  * `GET /rest/api/user/current` through the plugin's own client (same
  * transport as every other call).
  *
- *  - 401 / auth-403 (core's rule, see `authRejectionCause`) ⇒ `rejected`
+ *  - 401 / auth-403 (the kernel's rule, see `authRejectionCause`) ⇒ `rejected`
  *  - 2xx JSON naming a real user                          ⇒ `connected`
  *  - timeout, 5xx, DNS, redirect, HTML, missing secrets,
  *    anything else                                        ⇒ `inconclusive`
@@ -134,7 +134,7 @@ export async function activate(
   }
 
   // Opt-in write access. Default off — the toolkit only gains the
-  // create/update/comment + commit tools when the operator explicitly sets
+  // create/update/comment + commit tools when the administrator explicitly sets
   // confluence_write_enabled=true. The store backs the two-phase confirm flow.
   const writeEnabled = readBoolean(
     'confluence_write_enabled',
@@ -160,9 +160,9 @@ export async function activate(
     tools,
   );
 
-  // Read-only list tools for the orchestrator itself (default on): flat page
-  // rows the core's deterministic fast path can plan and render without a
-  // model. Content questions stay with the sub-agent toolkit above.
+  // Read-only list tools for the agent itself (default on): flat page
+  // rows the kernel's deterministic fast lane can plan and render without a
+  // model. Content questions stay with the helper toolkit above.
   const orchestratorToolsEnabled = readBoolean(
     'confluence_orchestrator_tools_enabled',
     ctx.config.get<unknown>('confluence_orchestrator_tools_enabled'),

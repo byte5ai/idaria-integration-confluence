@@ -5,17 +5,17 @@ import { getChildren, getPageByTitle, search } from './confluenceCore.js';
 import type { EntityRefBus } from './kernel-types.js';
 
 /**
- * Read tools for the ORCHESTRATOR (registered via `ctx.tools.register`), next
- * to the sub-agent toolkit. They answer list questions — "which pages are
+ * Read tools for the AGENT ITSELF (registered via `ctx.tools.register`), next
+ * to the helper toolkit. They answer list questions — "which pages are
  * there about X", "the children of page Y", "recently changed pages" — with
  * FLAT rows (`{ space, count, truncated, pages: [{ id, title, url,
- * last_modified, excerpt }] }`), so the deterministic fast path of the core
+ * last_modified, excerpt }] }`), so the deterministic fast lane of the kernel
  * (`@idaria/fast-path`) can plan them and render the rows without a model.
  *
  * Input is structured, never raw CQL: the CQL is built here with escaped
  * literals and stays hard-scoped to the configured space
  * (`wrapWithSpaceScope`). Read-only; content beyond a short excerpt stays with
- * the sub-agent.
+ * the helper.
  */
 
 export const SEARCH_PAGES_TOOL = 'search_confluence_pages';
@@ -170,7 +170,7 @@ export function createOrchestratorTools(deps: Deps): OrchestratorTool[] {
       },
     },
     promptDoc:
-      `\n- \`${SEARCH_PAGES_TOOL}\`: read-only LIST of Confluence pages (space ${client.spaceKey}) by words, title or recent change — title, link, last change, short excerpt. For page CONTENT or summaries use the Confluence sub-agent.\n`,
+      `\n- \`${SEARCH_PAGES_TOOL}\`: read-only LIST of Confluence pages (space ${client.spaceKey}) by words, title or recent change — title, link, last change, short excerpt. For page CONTENT or summaries use the Confluence helper.\n`,
     handler: async (input) => {
       const parsed = SearchInput.safeParse(input ?? {});
       if (!parsed.success) return invalid(SEARCH_PAGES_TOOL, parsed.error);

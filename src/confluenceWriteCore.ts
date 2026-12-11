@@ -7,7 +7,7 @@ import type { EntityRef, EntityRefBus } from './kernel-types.js';
  * Write-side business logic. Mirrors `confluenceCore.ts` (the read side) but
  * for the gated create/update/comment operations.
  *
- * Everything that protects the operator lives here, server-side — exactly as
+ * Everything that protects the administrator lives here, server-side — exactly as
  * `wrapWithSpaceScope` protects reads:
  *   - space-scope: update/comment fetch the target page and reject if it is
  *     not in the configured space; create forces `space.key` in the client.
@@ -51,7 +51,7 @@ export interface AddCommentPrepareInput {
 }
 
 /** Returned by every `prepare*` — the agent must surface `preview` to the
- *  operator and only call `confluence_commit_write` once it is confirmed. */
+ *  user and only call `confluence_commit_write` once it is confirmed. */
 interface PrepareResult {
   status: 'preview';
   action: PendingWrite['kind'];

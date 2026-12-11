@@ -9,7 +9,7 @@ import type { EntityIngest, KnowledgeGraph } from './kernel-types.js';
  * Strategy: `/rest/api/search` via CQL on `space = "<key>"`, following the
  * `_links.next` cursor page by page.
  * We explicitly scope to the configured space (hard limit from the agent's
- * Confluence policy — same space-lock as the sub-agent tool), so this never
+ * Confluence policy — same space-lock as the helper tool), so this never
  * reaches beyond what byte5 would see through the bot anyway.
  *
  * Read-only. Fails soft: a hiccup on one page doesn't fail the whole run,

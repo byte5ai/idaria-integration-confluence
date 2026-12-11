@@ -6,7 +6,7 @@
  *   the host stores `true` / `200000`;
  * - legacy strings — installs configured before 0.3.4 keep `"true"` /
  *   `"200000"` in their stored config; the host validates types at install
- *   time only, so those strings stay until the operator saves again.
+ *   time only, so those strings stay until the administrator saves again.
  *
  * An unreadable value falls back to the default, but never silently: the
  * caller's `warn` gets the key and the raw value.
