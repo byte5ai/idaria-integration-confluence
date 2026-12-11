@@ -6,6 +6,7 @@
 - Build: `@idaria/plugin-api` comes from npm as the exact devDependency `1.120.0` (ADR 0405 in byte5ai/idaria); no core checkout is needed any more.
 - The manifest's `compat.core` is now `>=1.120.0 <2.0`, equal to that devDependency; the packaging script fails if the two differ.
 - Rollout: the next published version installs only on idaria v0.271.1 or later. idaria.byte5.net runs v0.267, so publish to the Hub only after its next update.
+- Texts use the words of the binding glossary of 2026-12-08 (`docs/terminology.md` in byte5ai/idaria): administrator, helper, agent, kernel, fast lane, model, secret, integration, Wissensgraph. The plugin's display name is now "Confluence Integration" (was "Confluence Connector"). Manifest labels and help texts, tool prompt text, comments and docs only; code names, setting keys and tool names are unchanged. No version bump.
 
 ## 0.8.0
 

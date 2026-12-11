@@ -76,13 +76,13 @@ export interface AddCommentInput {
 }
 
 /**
- * Thin HTTP wrapper around the Confluence REST API. Holds credentials in
- * closure and exposes only the narrow set of operations the playbook agent
+ * Thin HTTP wrapper around the Confluence REST API. Holds the secrets in
+ * closure and exposes only the narrow set of operations the playbook helper
  * needs.
  *
  * Reads (`search`/`getPage`/…) are unconditional. Writes
  * (`createPage`/`updatePage`/`addComment`) are only ever reached when the
- * operator set `confluence_write_enabled=true` — the gating happens one layer
+ * administrator set `confluence_write_enabled=true` — the gating happens one layer
  * up in `createConfluenceTools`; the client itself is capability-neutral. All
  * write bodies use the `storage` representation and are space-scoped server
  * side (create injects `space.key`; update/comment are validated against the
@@ -111,7 +111,7 @@ export class ConfluenceClient {
   /**
    * Build a client from a PluginContext. Secrets come from the vault, the
    * non-secret fields from the installed-agent registry. This is the path
-   * used once an agent is installed via the new platform flow; byte5-internal
+   * used once the plugin is installed via the new platform flow; byte5-internal
    * limits like max-bytes still flow from the Config until we add a
    * per-plugin "operational" settings layer.
    */
@@ -335,7 +335,7 @@ const MAX_ERROR_DETAIL_CHARS = 300;
 
 /**
  * Atlassian's own error text (`{"message":"Could not parse cql : …"}`), so the
- * sub-agent can see WHY a call failed and fix its input instead of guessing
+ * helper can see WHY a call failed and fix its input instead of guessing
  * (byte5ai/idaria#1504). Undefined for non-JSON or message-less bodies.
  */
 function upstreamErrorDetail(bodyText: string): string | undefined {

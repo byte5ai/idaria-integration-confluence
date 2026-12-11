@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-zip.mjs — stage the built connector into an uploadable ZIP.
+ * build-zip.mjs — stage the built integration into an uploadable ZIP.
  *
  *     npm run package                      # → out/<id>-<version>.zip
  *
@@ -8,18 +8,18 @@
  *
  * Until now this repository could not produce its own release artifact. The ZIP
  * was cut by `scripts/package-all.mjs` in the `omadia-byte5-plugins` monorepo —
- * which stopped being the source of truth when the connectors were split into
+ * which stopped being the source of truth when the plugins were split into
  * their own repositories. A repo that cannot build its own artifact is a repo
  * whose releases silently keep flowing through a tree nobody edits any more.
  *
- * ## Why it does NOT bundle, unlike the Telegram connector's build-zip
+ * ## Why it does NOT bundle, unlike the Telegram channel plugin's build-zip
  *
  * `idaria-channel-telegram` esbuild-bundles `src/plugin.ts` into a single
  * `dist/plugin.js`, because it pulls in dependencies the idaria host does not
- * ship. This connector deliberately keeps plain `tsc` output and ships `dist/`
+ * ship. This integration deliberately keeps plain `tsc` output and ships `dist/`
  * as-is: its REST calls go through the host's own `fetch`, and every
  * previously published `@idaria/integration-confluence` release shipped this
- * way. Bundling would change dependency resolution for a connector that has
+ * way. Bundling would change dependency resolution for an integration that has
  * been installed in production for months, which is not something a packaging
  * script should decide.
  *
@@ -29,7 +29,7 @@
  * `dist/` directly — no wrapping `<id>-<version>-package/` directory. Verified
  * against the live 0.3.2 artifact. The Telegram script nests its payload one
  * level deeper; the two shapes are not interchangeable, so this one is pinned
- * to what the hub has always received from this connector.
+ * to what the idaria Hub has always received from this integration.
  */
 
 import { spawnSync } from 'node:child_process';

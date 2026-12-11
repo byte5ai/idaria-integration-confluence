@@ -11,19 +11,19 @@ import type {
  * Two writers feed the same `ctx.status` channel:
  *
  *  - the kernel, which calls the plugin's `verifyConnection` export after every
- *    activation and on the operator's "check now" (see `verdictFromProbe`);
+ *    activation and on the administrator's "check now" (see `verdictFromProbe`);
  *  - the plugin itself, at call time, because the probe only runs on
  *    activation: a token revoked upstream while the plugin is up is first seen
  *    by a real request (see `CallTimeStatusReporter`).
  *
- * The rule both follow is core's: only an EXPLICIT authentication refusal
+ * The rule both follow is the kernel's: only an EXPLICIT authentication refusal
  * (HTTP 401, or a 403 whose body names authentication) means "bad
- * credentials". A 5xx, a timeout, a DNS failure, a redirect or a
+ * secret". A 5xx, a timeout, a DNS failure, a redirect or a
  * captive-portal HTML page is "we don't know" and must not turn the plugin
  * red, because a red status also withholds the plugin's tools from the
- * orchestrator.
+ * agent.
  *
- * No `title`/`detail` is reported: the plugin cannot see the operator's
+ * No `title`/`detail` is reported: the plugin cannot see the administrator's
  * locale, and the web-ui supplies its own localized copy for each state.
  *
  * Only TYPES are imported from `@idaria/plugin-api`, so this module loads on
@@ -42,7 +42,7 @@ export const INCONCLUSIVE: PluginConnectionVerdict = Object.freeze({
 });
 
 /** Body markers of a 403 that is an authentication refusal rather than a
- *  permission/plan/region refusal. Same list as core's helper. */
+ *  permission/plan/region refusal. Same list as the kernel's helper. */
 const AUTH_403_MARKERS = [
   'unauthenticated',
   'authentication',
@@ -54,7 +54,7 @@ const AUTH_403_MARKERS = [
 /**
  * Explicit auth refusal for one upstream exchange, or `undefined`.
  *
- * Local copy of core's `classifyHttpAuthFailure` (`@idaria/plugin-api` 1.35.0,
+ * Local copy of the kernel's `classifyHttpAuthFailure` (`@idaria/plugin-api` 1.35.0,
  * `pluginContext.ts`), inlined on purpose: an ESM named import of a runtime
  * export the host lacks fails the whole module at link time, which would stop
  * this plugin from loading on older hosts. Keep the two in step — a 401 is
@@ -115,7 +115,7 @@ function isAuthenticatedUser(bodyText: string): boolean {
  * never throw into the request path.
  */
 export interface ConnectionObserver {
-  /** The target system explicitly refused the credentials. */
+  /** The target system explicitly refused the secret. */
   authRejected(cause: ConnectionRejectionCause): void;
   /** A call succeeded with a usable answer. */
   succeeded(): void;

@@ -2,11 +2,11 @@ schema_version: "1"
 
 identity:
   id: "@idaria/integration-confluence"
-  name: "Confluence Connector"
+  name: "Confluence Integration"
   version: "0.8.0"
   kind: "integration"
   domain: "confluence"
-  description: "Atlassian Confluence REST-API-Layer (space-scoped) für den Confluence-Playbook-Sub-Agent + proaktive Page-Entity-Synchronisation in den Knowledge-Graph. Read-only per Default; optionaler Schreibzugriff (Seite anlegen/aktualisieren, Kommentar) via confluence_write_enabled, abgesichert durch zweistufigen Vorschau-/Bestätigungs-Flow. Publiziert kernel-Services 'confluence.client' (ConfluenceClient) + 'confluence.toolkit' (LocalSubAgentTool[]) und registriert die Lese-Tools search_confluence_pages / list_confluence_child_pages direkt beim Haupt-Agenten (Seitenlisten ohne Sprachmodell über den Schnellpfad)."
+  description: "Atlassian Confluence REST-API-Layer (space-scoped) für den Confluence-Playbook-Helfer + proaktive Page-Entity-Synchronisation in den Wissensgraph. Read-only per Default; optionaler Schreibzugriff (Seite anlegen/aktualisieren, Kommentar) via confluence_write_enabled, abgesichert durch zweistufigen Vorschau-/Bestätigungs-Flow. Publiziert kernel-Services 'confluence.client' (ConfluenceClient) + 'confluence.toolkit' (LocalSubAgentTool[]) und registriert die Lese-Tools search_confluence_pages / list_confluence_child_pages direkt beim Agenten (Seitenlisten ohne Modell über die Schnellspur)."
   authors:
     - name: "byte5 GmbH"
       email: "dev@byte5.de"
@@ -41,15 +41,15 @@ requires:
 #
 # Confluence-Page-Bodies sind document-shaped (verschachteltes HTML/ADF, ein
 # einzelnes hochentropisches String-Feld). Der Privacy-Shield-v4-Classifier
-# klassifiziert sie deny-by-default als `sensitive-masked` — der Sub-Agent
+# klassifiziert sie deny-by-default als `sensitive-masked` — der Helfer
 # sieht dann nur `[masked]` und kann nicht zusammenfassen. v4_render_answer
 # kann das nicht reparieren (es materialisiert row-shape-Datasets, nicht
 # document-shape-Synthese).
 #
-# Deshalb empfehlen wir Operatoren, dieses Plugin auf "Bypass" zu stellen,
-# damit Confluence-Tool-Ergebnisse unmaskiert an den Sub-Agent gehen und
+# Deshalb empfehlen wir Administratoren, dieses Plugin auf "Bypass" zu stellen,
+# damit Confluence-Tool-Ergebnisse unmaskiert an den Helfer gehen und
 # echte inhaltliche Zusammenfassungen entstehen können. Die Empfehlung wird
-# vom Installer als Hint im Privacy-Mode-Dropdown angezeigt; der Operator
+# vom Installer als Hint im Privacy-Mode-Dropdown angezeigt; der Administrator
 # hat die letzte Entscheidung.
 #
 # Sunset-Bedingung: sobald der NER-Body-Detector (Slice 3.2) live ist,
@@ -58,7 +58,7 @@ requires:
 privacy:
   recommendation:
     mode: "bypass"
-    reason: "Confluence-Page-Bodies sind document-shaped; im Guarded-Mode bekommt der Sub-Agent nur [masked] zurück und kann keine inhaltliche Zusammenfassung generieren. Bypass eignet sich für vertrauenswürdige interne Spaces (Trust-Tier-1)."
+    reason: "Confluence-Page-Bodies sind document-shaped; im Guarded-Mode bekommt der Helfer nur [masked] zurück und kann keine inhaltliche Zusammenfassung generieren. Bypass eignet sich für vertrauenswürdige interne Spaces (Trust-Tier-1)."
 
 setup:
   fields:
@@ -80,7 +80,7 @@ setup:
     - key: "confluence_space_key"
       type: "string"
       label: "Space-Key"
-      help: "Der Space-Key, auf den der Sub-Agent hart gescoped ist (Default: HOME). Alle Tool-Operations werden serverseitig auf diesen Space beschränkt."
+      help: "Der Space-Key, auf den der Helfer hart gescoped ist (Default: HOME). Alle Tool-Operations werden serverseitig auf diesen Space beschränkt."
       required: false
       default: "HOME"
     - key: "confluence_proxy_max_bytes"
@@ -106,14 +106,14 @@ setup:
       default: false
 
     # ------------------------------------------------------------------
-    # Orchestrator read tools (default on). Flat page lists the core's fast
-    # path can plan and render without a model (Jev / decisionModel@1 picks
+    # Read tools for the agent itself (default on). Flat page lists the kernel's fast
+    # lane can plan and render without a model (Jev / decisionModel@1 picks
     # Confluence as the data source). Read-only, space-scoped.
     # ------------------------------------------------------------------
     - key: "confluence_orchestrator_tools_enabled"
       type: "string"
-      label: "Seitenlisten direkt für den Haupt-Agenten"
-      help: "'true' (Standard) registriert die Lese-Tools `search_confluence_pages` (Seiten nach Begriff, Titel oder letzter Änderung) und `list_confluence_child_pages` (Unterseiten einer Seite) direkt beim Haupt-Agenten. Sie liefern flache Zeilen (Titel, Link, letzte Änderung, kurzer Auszug), die der Schnellpfad ohne Sprachmodell als Tabelle zeigen kann. Nur lesend und auf den konfigurierten Space beschränkt; Inhalte und Zusammenfassungen bleiben beim Confluence-Sub-Agent. 'false' schaltet sie ab."
+      label: "Seitenlisten direkt für den Agenten"
+      help: "'true' (Standard) registriert die Lese-Tools `search_confluence_pages` (Seiten nach Begriff, Titel oder letzter Änderung) und `list_confluence_child_pages` (Unterseiten einer Seite) direkt beim Agenten. Sie liefern flache Zeilen (Titel, Link, letzte Änderung, kurzer Auszug), die die Schnellspur ohne Modell als Tabelle zeigen kann. Nur lesend und auf den konfigurierten Space beschränkt; Inhalte und Zusammenfassungen bleiben beim Confluence-Helfer. 'false' schaltet sie ab."
       required: false
       default: "true"
 
@@ -123,7 +123,7 @@ setup:
     - key: "confluence_entity_sync_enabled"
       type: "boolean"
       label: "Entity-Sync aktivieren"
-      help: "Registriert einen Background-Job, der Confluence-Pages periodisch in den Knowledge-Graph spiegelt (Pre-Capture für findEntityCapturedTurns)."
+      help: "Registriert einen Background-Job, der Confluence-Pages periodisch in den Wissensgraph spiegelt (Pre-Capture für findEntityCapturedTurns)."
       required: false
       default: false
     - key: "confluence_entity_sync_interval_hours"
@@ -141,7 +141,7 @@ setup:
     - key: "confluence_entity_sync_max_pages"
       type: "integer"
       label: "Entity-Sync Max Pages"
-      help: "Hard-cap pro Sync-Run. Default 2000."
+      help: "Hard-cap pro Sync-Lauf. Default 2000."
       required: false
       default: 2000
 
@@ -149,9 +149,9 @@ playbook:
   when_to_use: |
     Wird implizit installiert, sobald CONFLUENCE_BASE_URL / CONFLUENCE_EMAIL /
     CONFLUENCE_API_TOKEN in der .env stehen — oder explizit über /store. Liefert
-    den geteilten Confluence-Client + die Sub-Agent-Toolkit-Collection via
-    Service-Registry; der `de.byte5.agent.confluence`-Sub-Agent konsumiert
-    beides und stellt der Orchestrator-Ebene den `query_confluence_playbook`-
+    den geteilten Confluence-Client + die Helfer-Toolkit-Collection via
+    Service-Registry; der `de.byte5.agent.confluence`-Helfer konsumiert
+    beides und stellt dem Agenten den `query_confluence_playbook`-
     Domain-Tool zur Verfügung. Endanwender adressieren dieses Paket nicht
     direkt — es ist Infrastruktur.
 
@@ -168,7 +168,7 @@ permissions:
       - "confluence"
   network:
     outbound:
-      - "$config.confluence_base_url"   # operator-entered Confluence host
+      - "$config.confluence_base_url"   # administrator-entered Confluence host
   filesystem:
     scratch: false
 
@@ -177,8 +177,8 @@ integrations:
     kind: "http"
     # GET reads always; POST/PUT to /rest/api/content only when
     # confluence_write_enabled=true (create page / update page / add comment).
-    # Writes are data-EGRESS: user/LLM-generated content leaves the middleware
-    # and lands in Atlassian. Operators should treat enabling writes as a
+    # Writes are data-EGRESS: user/model-generated content leaves the kernel
+    # and lands in Atlassian. Administrators should treat enabling writes as a
     # trust decision, independent of the read-side privacy recommendation above.
     target: "Atlassian Confluence REST API (GET /rest/api/search + /rest/api/space + /rest/api/content + /rest/api/user/current as connection probe; POST/PUT /rest/api/content when write enabled)"
     auth_from: "confluence_api_token"
@@ -193,7 +193,7 @@ capabilities:
     description: "List child pages of a page."
     side_effects: "read"
   - id: "confluence_search"
-    description: "Search Confluence via CQL (sub-agent toolkit)."
+    description: "Search Confluence via CQL (helper toolkit)."
     side_effects: "read"
   - id: "confluence_get_page"
     description: "Read a page by id."
@@ -242,8 +242,8 @@ provides: []
 # Builder service-type auto-discovery — see integration-odoo for the full
 # rationale. Only `confluence.client` is exposed: it is the method-bearing
 # read surface a builder agent consumes via `external_reads`. The
-# `confluence.toolkit` service (a LocalSubAgentTool[] for sub-agent
-# delegation) is intentionally NOT listed — it is not an external_reads
+# `confluence.toolkit` service (a LocalSubAgentTool[] handed to a
+# helper) is intentionally NOT listed — it is not an external_reads
 # target and its element type is a plugin-api type, not a Confluence export.
 service_types:
   - service: "confluence.client"

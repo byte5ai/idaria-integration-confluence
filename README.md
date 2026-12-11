@@ -24,7 +24,7 @@ syncs page entities into the knowledge graph.
 | Entity sync | `confluenceEntitySync.ts`, `confluenceEntityExtractor.ts` — proactive page-entity sync into the knowledge graph |
 | Writes | Read-only by default; optional writes (create/update page, comment) via `confluence_write_enabled`, gated by a two-step preview/confirm flow (`confluenceWriteCore.ts`, `confluenceWriteStore.ts`) |
 | Service surface | Publishes `confluence.client` and `confluence.toolkit` to the service registry |
-| Orchestrator tools | `search_confluence_pages` + `list_confluence_child_pages` (`confluenceOrchestratorTools.ts`, setting `confluence_orchestrator_tools_enabled`, default on): read-only, space-scoped page lists as flat rows — the core's fast path lists Confluence pages without a model |
+| Agent tools | `search_confluence_pages` + `list_confluence_child_pages` (`confluenceOrchestratorTools.ts`, setting `confluence_orchestrator_tools_enabled`, default on): read-only, space-scoped page lists as flat rows — the kernel's fast lane lists Confluence pages without a model |
 
 ## Build, typecheck & test
 
@@ -38,7 +38,7 @@ npm test             # esbuild-transpile tests/ → node --test
 `@idaria/plugin-api` is a **peer dependency**, provided by the idaria host at
 runtime; the plugin imports only types from it. For building and typechecking it
 comes from npm, pinned to an exact version in `devDependencies`; `npm ci` is the
-whole setup, no core checkout is needed. That version equals the lower bound of
+whole setup, no kernel checkout is needed. That version equals the lower bound of
 `compat.core` in `manifest.yaml` (ADR 0405 in byte5ai/idaria): `npm run package`
 fails if they differ, so raise both together.
 

@@ -1,7 +1,7 @@
 /**
  * @idaria/integration-confluence — public surface.
  *
- * This barrel re-exports the concrete classes + types the middleware kernel
+ * This barrel re-exports the concrete classes + types the kernel
  * currently constructs directly. The plugin's `plugin.ts` entry point (wired
  * in phase-2.3-ii) will eventually own all construction and publish services
  * via ServiceRegistry; until then the kernel in `src/index.ts` imports the

@@ -306,7 +306,7 @@ describe('call-time status reporting', () => {
     });
     const handle = await activate(ctx);
     try {
-      // the orchestrator read tools are on by default
+      // the read tools for the agent itself are on by default
       assert.deepEqual([...registered].sort(), ['list_confluence_child_pages', 'search_confluence_pages']);
       const client = provided.get(CONFLUENCE_CLIENT_SERVICE_NAME) as ConfluenceClient;
       await assert.rejects(client.getSpace());
@@ -328,9 +328,9 @@ describe('call-time status reporting', () => {
   });
 });
 
-// --- local copy of core's auth-refusal rule ----------------------------------
+// --- local copy of the kernel's auth-refusal rule ----------------------------------
 
-describe('authRejectionCause (mirror of core classifyHttpAuthFailure)', () => {
+describe('authRejectionCause (mirror of kernel classifyHttpAuthFailure)', () => {
   const cases: Array<[number, string | undefined, string | undefined]> = [
     [401, undefined, 'http_401'],
     [401, '<html>login</html>', 'http_401'],

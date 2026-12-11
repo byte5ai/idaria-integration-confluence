@@ -10,8 +10,8 @@ import {
 } from '@idaria/integration-confluence';
 
 /**
- * Orchestrator read tools: structured input → escaped, space-scoped CQL;
- * flat page rows the core's fast path can render without a model.
+ * Read tools for the agent itself: structured input → escaped, space-scoped CQL;
+ * flat page rows the kernel's fast lane can render without a model.
  */
 
 const SEARCH_HIT = {
@@ -55,7 +55,7 @@ function setup() {
   return { urls, tool, tools };
 }
 
-describe('orchestrator tools — names the fast path plans', () => {
+describe('agent tools — names the fast lane plans', () => {
   it('two read tools, read verb first, rows at "pages" named in the description', () => {
     const { tools } = setup();
     assert.deepEqual(tools.map((t) => t.spec.name), [SEARCH_PAGES_TOOL, LIST_CHILD_PAGES_TOOL]);
