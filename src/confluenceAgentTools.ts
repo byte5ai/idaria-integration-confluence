@@ -39,7 +39,7 @@ interface Deps {
   entityRefBus: EntityRefBus;
 }
 
-export interface OrchestratorTool {
+export interface AgentTool {
   spec: {
     name: string;
     description: string;
@@ -149,9 +149,9 @@ function invalid(tool: string, error: z.ZodError): string {
 const OUTPUT_NOTE =
   'Returns JSON { space, count, truncated, pages: [{ id, title, url, last_modified (YYYY-MM-DD), excerpt }] } — rows at "pages".';
 
-export function createOrchestratorTools(deps: Deps): OrchestratorTool[] {
+export function createAgentTools(deps: Deps): AgentTool[] {
   const { client } = deps;
-  const searchTool: OrchestratorTool = {
+  const searchTool: AgentTool = {
     spec: {
       name: SEARCH_PAGES_TOOL,
       description:
@@ -183,7 +183,7 @@ export function createOrchestratorTools(deps: Deps): OrchestratorTool[] {
       }
     },
   };
-  const childrenTool: OrchestratorTool = {
+  const childrenTool: AgentTool = {
     spec: {
       name: LIST_CHILD_PAGES_TOOL,
       description:

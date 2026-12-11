@@ -24,7 +24,7 @@ syncs page entities into the knowledge graph.
 | Entity sync | `confluenceEntitySync.ts`, `confluenceEntityExtractor.ts` — proactive page-entity sync into the knowledge graph |
 | Writes | Read-only by default; optional writes (create/update page, comment) via `confluence_write_enabled`, gated by a two-step preview/confirm flow (`confluenceWriteCore.ts`, `confluenceWriteStore.ts`) |
 | Service surface | Publishes `confluence.client` and `confluence.toolkit` to the service registry |
-| Agent tools | `search_confluence_pages` + `list_confluence_child_pages` (`confluenceOrchestratorTools.ts`, setting `confluence_orchestrator_tools_enabled`, default on): read-only, space-scoped page lists as flat rows — the kernel's fast lane lists Confluence pages without a model |
+| Agent tools | `search_confluence_pages` + `list_confluence_child_pages` (`confluenceAgentTools.ts`, setting `confluence_orchestrator_tools_enabled`, default on): read-only, space-scoped page lists as flat rows — the kernel's fast lane lists Confluence pages without a model |
 
 ## Build, typecheck & test
 
@@ -42,8 +42,8 @@ whole setup, no kernel checkout is needed. That version equals the lower bound o
 `compat.core` in `manifest.yaml` (ADR 0405 in byte5ai/idaria): `npm run package`
 fails if they differ, so raise both together.
 
-A version built this way installs only on idaria v0.271.1 or later
-(`compat.core` `>=1.120.0`); check the target hosts before publishing to the idaria Hub.
+A version built this way installs only on an idaria release of the core 2.x line
+(`compat.core` `>=2.0.0 <3.0`); check the target hosts before publishing to the idaria Hub.
 
 ## Manifest
 

@@ -3,10 +3,10 @@ schema_version: "1"
 identity:
   id: "@idaria/integration-confluence"
   name: "Confluence Integration"
-  version: "0.8.0"
+  version: "0.9.0"
   kind: "integration"
   domain: "confluence"
-  description: "Atlassian Confluence REST-API-Layer (space-scoped) für den Confluence-Playbook-Helfer + proaktive Page-Entity-Synchronisation in den Wissensgraph. Read-only per Default; optionaler Schreibzugriff (Seite anlegen/aktualisieren, Kommentar) via confluence_write_enabled, abgesichert durch zweistufigen Vorschau-/Bestätigungs-Flow. Publiziert kernel-Services 'confluence.client' (ConfluenceClient) + 'confluence.toolkit' (LocalSubAgentTool[]) und registriert die Lese-Tools search_confluence_pages / list_confluence_child_pages direkt beim Agenten (Seitenlisten ohne Modell über die Schnellspur)."
+  description: "Atlassian Confluence REST-API-Layer (space-scoped) für den Confluence-Playbook-Helfer + proaktive Page-Entity-Synchronisation in den Wissensgraph. Read-only per Default; optionaler Schreibzugriff (Seite anlegen/aktualisieren, Kommentar) via confluence_write_enabled, abgesichert durch zweistufigen Vorschau-/Bestätigungs-Flow. Publiziert kernel-Services 'confluence.client' (ConfluenceClient) + 'confluence.toolkit' (LocalHelperTool[]) und registriert die Lese-Tools search_confluence_pages / list_confluence_child_pages direkt beim Agenten (Seitenlisten ohne Modell über die Schnellspur)."
   authors:
     - name: "byte5 GmbH"
       email: "dev@byte5.de"
@@ -19,7 +19,9 @@ identity:
 compat:
   # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is the first version on npm.
   # (Previous floor: >=1.78.0.)
-  core: ">=1.120.0 <2.0"
+  # 2.x: the kernel's glossary code names (byte5ai/idaria#2978, plugin-api 2.0.0).
+  # A 1.x kernel refuses this package; a 2.x kernel refuses a range that ends below 2.
+  core: ">=2.0.0 <3.0"
   node: ">=20"
 
 lifecycle:
@@ -54,11 +56,11 @@ requires:
 #
 # Sunset-Bedingung: sobald der NER-Body-Detector (Slice 3.2) live ist,
 # kann v4 Confluence-Bodies inhaltlich klug behandeln — dann sollte diese
-# Empfehlung auf "guarded" zurückgesetzt oder entfernt werden.
+# Empfehlung auf "shielded" zurückgesetzt oder entfernt werden.
 privacy:
   recommendation:
     mode: "bypass"
-    reason: "Confluence-Page-Bodies sind document-shaped; im Guarded-Mode bekommt der Helfer nur [masked] zurück und kann keine inhaltliche Zusammenfassung generieren. Bypass eignet sich für vertrauenswürdige interne Spaces (Trust-Tier-1)."
+    reason: "Confluence-Page-Bodies sind document-shaped; im Shielded-Mode bekommt der Helfer nur [masked] zurück und kann keine inhaltliche Zusammenfassung generieren. Bypass eignet sich für vertrauenswürdige interne Spaces (Trust-Tier-1)."
 
 setup:
   fields:
@@ -242,7 +244,7 @@ provides: []
 # Builder service-type auto-discovery — see integration-odoo for the full
 # rationale. Only `confluence.client` is exposed: it is the method-bearing
 # read surface a builder agent consumes via `external_reads`. The
-# `confluence.toolkit` service (a LocalSubAgentTool[] handed to a
+# `confluence.toolkit` service (a LocalHelperTool[] handed to a
 # helper) is intentionally NOT listed — it is not an external_reads
 # target and its element type is a plugin-api type, not a Confluence export.
 service_types:

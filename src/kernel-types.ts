@@ -1,7 +1,7 @@
 /**
  * Boundary types duplicated from kernel surfaces this plugin depends on at
  * compile time. Kept deliberately narrow — structural typing lets the real
- * kernel implementations (EntityRefBus, KnowledgeGraph, LocalSubAgentTool)
+ * kernel implementations (EntityRefBus, KnowledgeGraph, LocalHelperTool)
  * satisfy these interfaces without the plugin importing from kernel paths.
  *
  * When S+8 extracts `@idaria/knowledge-graph`, the KG-related types
@@ -68,10 +68,10 @@ export interface KnowledgeGraph {
 }
 
 // ---------------------------------------------------------------------------
-// LocalSubAgentTool — return shape of createConfluenceTools factory
+// LocalHelperTool — return shape of createConfluenceTools factory
 // ---------------------------------------------------------------------------
 
-export interface LocalSubAgentToolSpec {
+export interface LocalHelperToolSpec {
   name: string;
   description: string;
   input_schema: {
@@ -81,7 +81,7 @@ export interface LocalSubAgentToolSpec {
   };
 }
 
-export interface LocalSubAgentTool {
-  spec: LocalSubAgentToolSpec;
+export interface LocalHelperTool {
+  spec: LocalHelperToolSpec;
   handle(input: unknown): Promise<string>;
 }

@@ -74,8 +74,8 @@ export {
 export {
   buildSearchCql,
   cqlLiteral,
-  createOrchestratorTools,
+  createAgentTools,
   pageRow,
   LIST_CHILD_PAGES_TOOL,
   SEARCH_PAGES_TOOL,
-} from './confluenceOrchestratorTools.js';
+} from './confluenceAgentTools.js';

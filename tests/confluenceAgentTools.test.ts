@@ -4,7 +4,7 @@ import {
   ConfluenceClient,
   buildSearchCql,
   cqlLiteral,
-  createOrchestratorTools,
+  createAgentTools,
   LIST_CHILD_PAGES_TOOL,
   SEARCH_PAGES_TOOL,
 } from '@idaria/integration-confluence';
@@ -50,7 +50,7 @@ function setup() {
     maxBytes: 200_000,
     fetchImpl,
   });
-  const tools = createOrchestratorTools({ client, entityRefBus: { publish: () => {} } } as never);
+  const tools = createAgentTools({ client, entityRefBus: { publish: () => {} } } as never);
   const tool = (name: string) => tools.find((t) => t.spec.name === name)!;
   return { urls, tool, tools };
 }

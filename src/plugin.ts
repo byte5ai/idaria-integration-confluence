@@ -8,13 +8,13 @@ import {
 } from './connectionStatus.js';
 import { readBoolean, readPositiveInt } from './configValues.js';
 import { ConfluenceEntitySync } from './confluenceEntitySync.js';
-import { createOrchestratorTools } from './confluenceOrchestratorTools.js';
+import { createAgentTools } from './confluenceAgentTools.js';
 import { createConfluenceTools } from './confluenceToolkit.js';
 import { ConfluenceWriteStore } from './confluenceWriteStore.js';
 import type {
   EntityRefBus,
   KnowledgeGraph,
-  LocalSubAgentTool,
+  LocalHelperTool,
 } from './kernel-types.js';
 
 /**
@@ -23,7 +23,7 @@ import type {
  * `kind: integration`. Exposes two things to the kernel on activate():
  *   - `confluence.client`   ConfluenceClient (REST wrapper, space-scoped,
  *                           maxBytes-capped, read-only)
- *   - `confluence.toolkit`  LocalSubAgentTool[] (5 tools: search, get_page,
+ *   - `confluence.toolkit`  LocalHelperTool[] (5 tools: search, get_page,
  *                           get_page_by_title, get_children, get_space)
  *
  * Plus (when `confluence_entity_sync_enabled = true`): registers a background
@@ -155,7 +155,7 @@ export async function activate(
     CONFLUENCE_CLIENT_SERVICE_NAME,
     client,
   );
-  const disposeToolkit = ctx.services.provide<LocalSubAgentTool[]>(
+  const disposeToolkit = ctx.services.provide<LocalHelperTool[]>(
     CONFLUENCE_TOOLKIT_SERVICE_NAME,
     tools,
   );
@@ -163,14 +163,14 @@ export async function activate(
   // Read-only list tools for the agent itself (default on): flat page
   // rows the kernel's deterministic fast lane can plan and render without a
   // model. Content questions stay with the helper toolkit above.
-  const orchestratorToolsEnabled = readBoolean(
+  const agentToolsEnabled = readBoolean(
     'confluence_orchestrator_tools_enabled',
     ctx.config.get<unknown>('confluence_orchestrator_tools_enabled'),
     true,
     warn,
   );
-  const disposeOrchestratorTools = orchestratorToolsEnabled
-    ? createOrchestratorTools({ client, entityRefBus }).map((t) =>
+  const disposeAgentTools = agentToolsEnabled
+    ? createAgentTools({ client, entityRefBus }).map((t) =>
         ctx.tools.register(t.spec, t.handler, { promptDoc: t.promptDoc }),
       )
     : [];
@@ -270,7 +270,7 @@ export async function activate(
       ctx.log('deactivating confluence integration');
       if (initialSyncTimer !== undefined) clearTimeout(initialSyncTimer);
       disposeEntitySync?.();
-      for (const dispose of disposeOrchestratorTools) dispose();
+      for (const dispose of disposeAgentTools) dispose();
       disposeToolkit();
       disposeClient();
     },

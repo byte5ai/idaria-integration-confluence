@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Breaking (0.9.0): follows the kernel's glossary code names (byte5ai/idaria#2978). `compat.core` is `>=2.0.0 <3.0`, so this version installs only on idaria core 2.x; a 1.x kernel refuses it. Builds against `@idaria/plugin-api` 2.0.0 (exact devDependency). The toolkit type `LocalSubAgentTool` is `LocalHelperTool`. The agent tools module is `confluenceAgentTools.ts` with `createAgentTools` / `AgentTool` (was `confluenceOrchestratorTools.ts`, `createOrchestratorTools`, `OrchestratorTool`). The setup key `confluence_orchestrator_tools_enabled` keeps its name: it is stored in installed instances and the plugin has no config migration. The privacy recommendation texts say "shielded" (the mode's new value); the recommended mode stays `bypass`.
 - Packaging: `npm run package` now runs `tsc` itself on an empty `dist/` (no `composite`, no build-info cache) and stops on type errors, so the ZIP can no longer miss a module or carry files of deleted sources (byte5ai/idaria-plugin-starter#15). `npm run build` beforehand is no longer needed. No version bump.
 - Build: `@idaria/plugin-api` comes from npm as the exact devDependency `1.120.0` (ADR 0405 in byte5ai/idaria); no core checkout is needed any more.
 - The manifest's `compat.core` is now `>=1.120.0 <2.0`, equal to that devDependency; the packaging script fails if the two differ.
