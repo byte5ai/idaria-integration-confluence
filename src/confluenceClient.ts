@@ -110,7 +110,7 @@ export class ConfluenceClient {
 
   /**
    * Build a client from a PluginContext. Secrets come from the vault, the
-   * non-secret fields from the installed-agent registry. This is the path
+   * non-secret fields from the installed-plugin registry. This is the path
    * used once the plugin is installed via the new platform flow; byte5-internal
    * limits like max-bytes still flow from the Config until we add a
    * per-plugin "operational" settings layer.

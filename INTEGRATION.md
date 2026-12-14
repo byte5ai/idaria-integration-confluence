@@ -202,7 +202,7 @@ Reach for `ConfluenceClient` directly only when those patterns aren't enough.
 
 ## Reference implementations
 
-- `confluence-playbook` helper in `middleware/src/plugins/...` — uses
+- `confluence-playbook` helper in `kernel/src/plugins/...` — uses
   `confluence.toolkit` exclusively.
 - `harness-fact-check` — uses `ctx.services.get('knowledgeGraph')` to
   consume Confluence-derived entity refs.

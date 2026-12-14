@@ -17,8 +17,8 @@ identity:
     - "knowledge"
 
 compat:
-  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is the first version on npm.
-  # (Previous floor: >=1.78.0.)
+  # Lower bound = exact @idaria/plugin-api devDependency 2.0.0 (ADR 0405 §8).
+  # (Previous floors: >=1.120.0, the first version on npm; >=1.78.0.)
   # 2.x: the kernel's glossary code names (byte5ai/idaria#2978, plugin-api 2.0.0).
   # A 1.x kernel refuses this package; a 2.x kernel refuses a range that ends below 2.
   core: ">=2.0.0 <3.0"
@@ -42,7 +42,7 @@ requires:
 # Slice 2.5 — Privacy-Mode-Empfehlung.
 #
 # Confluence-Page-Bodies sind document-shaped (verschachteltes HTML/ADF, ein
-# einzelnes hochentropisches String-Feld). Der Privacy-Shield-v4-Classifier
+# einzelnes hochentropisches String-Feld). Der Privacy Shield v4-Classifier
 # klassifiziert sie deny-by-default als `sensitive-masked` — der Helfer
 # sieht dann nur `[masked]` und kann nicht zusammenfassen. v4_render_answer
 # kann das nicht reparieren (es materialisiert row-shape-Datasets, nicht
@@ -56,11 +56,11 @@ requires:
 #
 # Sunset-Bedingung: sobald der NER-Body-Detector (Slice 3.2) live ist,
 # kann v4 Confluence-Bodies inhaltlich klug behandeln — dann sollte diese
-# Empfehlung auf "shielded" zurückgesetzt oder entfernt werden.
+# Empfehlung auf »Geschützt« (`shielded`) zurückgesetzt oder entfernt werden.
 privacy:
   recommendation:
     mode: "bypass"
-    reason: "Confluence-Page-Bodies sind document-shaped; im Shielded-Mode bekommt der Helfer nur [masked] zurück und kann keine inhaltliche Zusammenfassung generieren. Bypass eignet sich für vertrauenswürdige interne Spaces (Trust-Tier-1)."
+    reason: "Confluence-Page-Bodies sind document-shaped; im Modus »Geschützt« bekommt der Helfer nur [masked] zurück und kann keine inhaltliche Zusammenfassung generieren. Bypass eignet sich für vertrauenswürdige interne Spaces (Trust-Tier-1)."
 
 setup:
   fields:
