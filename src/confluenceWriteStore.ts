@@ -5,10 +5,10 @@ import { randomUUID } from 'node:crypto';
  *
  * A `prepare*` tool validates an operation, renders a human-readable preview,
  * and stages the *already-validated* operation descriptor here behind an
- * opaque token. The sub-agent only ever sees the token + the preview — never
+ * opaque token. The helper only ever sees the token + the preview — never
  * a handle it can mutate. `confluence_commit_write(token)` then executes the
- * stored descriptor verbatim, so the content the operator confirmed is
- * byte-for-byte the content that gets written: the LLM cannot drift the
+ * stored descriptor verbatim, so the content the user confirmed is
+ * byte-for-byte the content that gets written: the model cannot drift the
  * payload between preview and commit.
  *
  * Entries are single-use (taken on commit) and expire after `ttlMs`

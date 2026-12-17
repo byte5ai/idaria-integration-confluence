@@ -10,7 +10,7 @@ import type { WriteDeps } from './confluenceWriteCore.js';
 import type { ConfluenceClient } from './confluenceClient.js';
 import { ConfluenceClientError } from './confluenceClient.js';
 import type { ConfluenceWriteStore } from './confluenceWriteStore.js';
-import type { EntityRefBus, LocalSubAgentTool } from './kernel-types.js';
+import type { EntityRefBus, LocalHelperTool } from './kernel-types.js';
 
 const MAX_OUTPUT_CHARS = 60_000;
 
@@ -38,18 +38,18 @@ interface Deps {
 }
 
 /**
- * Confluence sub-agent toolkit. One tool per endpoint — the sub-agent picks
+ * Confluence helper toolkit. One tool per endpoint — the helper picks
  * by name, no dispatch switch. The five read tools are always present and
  * space-scoped to the configured space.
  *
- * When `writeEnabled` is set (operator opted in via `confluence_write_enabled`)
+ * When `writeEnabled` is set (administrator opted in via `confluence_write_enabled`)
  * four more tools are appended: `confluence_create_page`,
  * `confluence_update_page`, `confluence_add_comment` (each stages a preview +
  * returns a `write_token`) and `confluence_commit_write` (executes a confirmed
  * token). Nothing is ever written in a single tool call — the two-phase split
  * is the structural half of the human-confirm guarantee.
  */
-export function createConfluenceTools(deps: Deps): LocalSubAgentTool[] {
+export function createConfluenceTools(deps: Deps): LocalHelperTool[] {
   const tools = [
     searchTool(deps),
     getPageTool(deps),
@@ -78,7 +78,7 @@ export function createConfluenceTools(deps: Deps): LocalSubAgentTool[] {
   return tools;
 }
 
-function searchTool(deps: Deps): LocalSubAgentTool {
+function searchTool(deps: Deps): LocalHelperTool {
   const schema = z.object({
     cql: z.string().min(1).max(2_000),
     limit: z.coerce.number().int().min(1).max(50).default(10),
@@ -107,7 +107,7 @@ function searchTool(deps: Deps): LocalSubAgentTool {
   };
 }
 
-function getPageTool(deps: Deps): LocalSubAgentTool {
+function getPageTool(deps: Deps): LocalHelperTool {
   const schema = z.object({ id: PageIdSchema, expand: ExpandSchema });
   return {
     spec: {
@@ -129,7 +129,7 @@ function getPageTool(deps: Deps): LocalSubAgentTool {
   };
 }
 
-function getPageByTitleTool(deps: Deps): LocalSubAgentTool {
+function getPageByTitleTool(deps: Deps): LocalHelperTool {
   const schema = z.object({
     title: z.string().min(1).max(500),
     expand: ExpandSchema,
@@ -154,7 +154,7 @@ function getPageByTitleTool(deps: Deps): LocalSubAgentTool {
   };
 }
 
-function getChildrenTool(deps: Deps): LocalSubAgentTool {
+function getChildrenTool(deps: Deps): LocalHelperTool {
   const schema = z.object({
     id: PageIdSchema,
     limit: z.coerce.number().int().min(1).max(100).default(25),
@@ -178,7 +178,7 @@ function getChildrenTool(deps: Deps): LocalSubAgentTool {
   };
 }
 
-function getSpaceTool(deps: Deps): LocalSubAgentTool {
+function getSpaceTool(deps: Deps): LocalHelperTool {
   const schema = z.object({}).strict();
   return {
     spec: {
@@ -198,7 +198,7 @@ const STORAGE_HINT =
   'Body in Confluence-Storage-Format (XHTML), z.B. `<p>Text</p><h2>Titel</h2>`. ' +
   'NICHT das gerenderte body.view-HTML aus Lesezugriffen wiederverwenden.';
 
-function createPageTool(deps: WriteDeps): LocalSubAgentTool {
+function createPageTool(deps: WriteDeps): LocalHelperTool {
   const schema = z.object({
     title: z.string().min(1).max(255),
     body_storage: BodyStorageSchema,
@@ -225,7 +225,7 @@ function createPageTool(deps: WriteDeps): LocalSubAgentTool {
   };
 }
 
-function updatePageTool(deps: WriteDeps): LocalSubAgentTool {
+function updatePageTool(deps: WriteDeps): LocalHelperTool {
   const schema = z.object({
     id: PageIdSchema,
     body_storage: BodyStorageSchema,
@@ -252,7 +252,7 @@ function updatePageTool(deps: WriteDeps): LocalSubAgentTool {
   };
 }
 
-function addCommentTool(deps: WriteDeps): LocalSubAgentTool {
+function addCommentTool(deps: WriteDeps): LocalHelperTool {
   const schema = z.object({
     page_id: PageIdSchema,
     body_storage: BodyStorageSchema,
@@ -274,7 +274,7 @@ function addCommentTool(deps: WriteDeps): LocalSubAgentTool {
   };
 }
 
-function commitWriteTool(deps: WriteDeps): LocalSubAgentTool {
+function commitWriteTool(deps: WriteDeps): LocalHelperTool {
   const schema = z.object({ write_token: z.string().uuid() });
   return {
     spec: {
@@ -301,7 +301,7 @@ function commitWriteTool(deps: WriteDeps): LocalSubAgentTool {
 /**
  * Common input-validation + error-formatting shell shared by every tool in
  * this toolkit. Centralising it keeps each tool handler tiny and makes the
- * error strings consistent for the sub-agent's tool-loop.
+ * error strings consistent for the helper's tool-loop.
  */
 function withCommonHandling<S extends z.ZodTypeAny>(
   schema: S,

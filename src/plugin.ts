@@ -8,13 +8,13 @@ import {
 } from './connectionStatus.js';
 import { readBoolean, readPositiveInt } from './configValues.js';
 import { ConfluenceEntitySync } from './confluenceEntitySync.js';
-import { createOrchestratorTools } from './confluenceOrchestratorTools.js';
+import { createAgentTools } from './confluenceAgentTools.js';
 import { createConfluenceTools } from './confluenceToolkit.js';
 import { ConfluenceWriteStore } from './confluenceWriteStore.js';
 import type {
   EntityRefBus,
   KnowledgeGraph,
-  LocalSubAgentTool,
+  LocalHelperTool,
 } from './kernel-types.js';
 
 /**
@@ -23,7 +23,7 @@ import type {
  * `kind: integration`. Exposes two things to the kernel on activate():
  *   - `confluence.client`   ConfluenceClient (REST wrapper, space-scoped,
  *                           maxBytes-capped, read-only)
- *   - `confluence.toolkit`  LocalSubAgentTool[] (5 tools: search, get_page,
+ *   - `confluence.toolkit`  LocalHelperTool[] (5 tools: search, get_page,
  *                           get_page_by_title, get_children, get_space)
  *
  * Plus (when `confluence_entity_sync_enabled = true`): registers a background
@@ -53,7 +53,7 @@ import type {
  *                       job ingests `confluence.page` entities via
  *                       `graph.ingestEntities(...)`.
  *
- * Consumers (confluence-playbook sub-agent in the kernel) reach the services
+ * Consumers (confluence-playbook helper in the kernel) reach the services
  * via serviceRegistry.get<...>.
  *
  * Connection health (byte5ai/idaria#1453): the module also exports
@@ -75,7 +75,7 @@ export interface ConfluencePluginHandle {
  *  does not outlive the kernel's wait. */
 const PROBE_TIMEOUT_MS = 4_000;
 /** `user/current` is a few hundred bytes; cap generously, independent of the
- *  operator's `confluence_proxy_max_bytes`. */
+ *  administrator's `confluence_proxy_max_bytes`. */
 const PROBE_MAX_BYTES = 64_000;
 
 /**
@@ -83,7 +83,7 @@ const PROBE_MAX_BYTES = 64_000;
  * `GET /rest/api/user/current` through the plugin's own client (same
  * transport as every other call).
  *
- *  - 401 / auth-403 (core's rule, see `authRejectionCause`) ⇒ `rejected`
+ *  - 401 / auth-403 (the kernel's rule, see `authRejectionCause`) ⇒ `rejected`
  *  - 2xx JSON naming a real user                          ⇒ `connected`
  *  - timeout, 5xx, DNS, redirect, HTML, missing secrets,
  *    anything else                                        ⇒ `inconclusive`
@@ -134,7 +134,7 @@ export async function activate(
   }
 
   // Opt-in write access. Default off — the toolkit only gains the
-  // create/update/comment + commit tools when the operator explicitly sets
+  // create/update/comment + commit tools when the administrator explicitly sets
   // confluence_write_enabled=true. The store backs the two-phase confirm flow.
   const writeEnabled = readBoolean(
     'confluence_write_enabled',
@@ -155,22 +155,22 @@ export async function activate(
     CONFLUENCE_CLIENT_SERVICE_NAME,
     client,
   );
-  const disposeToolkit = ctx.services.provide<LocalSubAgentTool[]>(
+  const disposeToolkit = ctx.services.provide<LocalHelperTool[]>(
     CONFLUENCE_TOOLKIT_SERVICE_NAME,
     tools,
   );
 
-  // Read-only list tools for the orchestrator itself (default on): flat page
-  // rows the core's deterministic fast path can plan and render without a
-  // model. Content questions stay with the sub-agent toolkit above.
-  const orchestratorToolsEnabled = readBoolean(
+  // Read-only list tools for the agent itself (default on): flat page
+  // rows the kernel's deterministic fast lane can plan and render without a
+  // model. Content questions stay with the helper toolkit above.
+  const agentToolsEnabled = readBoolean(
     'confluence_orchestrator_tools_enabled',
     ctx.config.get<unknown>('confluence_orchestrator_tools_enabled'),
     true,
     warn,
   );
-  const disposeOrchestratorTools = orchestratorToolsEnabled
-    ? createOrchestratorTools({ client, entityRefBus }).map((t) =>
+  const disposeAgentTools = agentToolsEnabled
+    ? createAgentTools({ client, entityRefBus }).map((t) =>
         ctx.tools.register(t.spec, t.handler, { promptDoc: t.promptDoc }),
       )
     : [];
@@ -270,7 +270,7 @@ export async function activate(
       ctx.log('deactivating confluence integration');
       if (initialSyncTimer !== undefined) clearTimeout(initialSyncTimer);
       disposeEntitySync?.();
-      for (const dispose of disposeOrchestratorTools) dispose();
+      for (const dispose of disposeAgentTools) dispose();
       disposeToolkit();
       disposeClient();
     },
