@@ -22,12 +22,12 @@ so the kernel's fast lane (Jev / `decisionModel@1`) can list pages without a mod
 
 ## Consumption Pattern
 
-Plugin must declare `de.byte5.integration.confluence` in `manifest.yaml`'s
+Plugin must declare `@idaria/integration-confluence` in `manifest.yaml`'s
 `depends_on`. Then in `activate()`:
 
 ```typescript
 import type { ConfluenceClient } from '@idaria/integration-confluence';
-import type { LocalHelperTool } from '@idaria/orchestrator';
+import type { LocalHelperTool } from '@idaria/plugin-api';
 
 const confluence = ctx.services.get<ConfluenceClient>('confluence.client');
 if (!confluence) {
